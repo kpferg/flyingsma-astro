@@ -1,6 +1,10 @@
 {
   "rentalCars": [
     {
+      "name": "Enterprise",
+      "phone": "207-324-8122"
+    },
+    {
       "name": "Hertz",
       "phone": "207-797-7156"
     },
@@ -15,6 +19,24 @@
       "operator": "",
       "description": "Local taxi service",
       "phone": "603-312-0782"
+    },
+    {
+      "name": "RideMaine Car Services",
+      "operator": "",
+      "description": "Text preferred",
+      "phone": "207-502-5067"
+    },
+    {
+      "name": "Rudy's Taxi",
+      "operator": "",
+      "description": "",
+      "phone": "603-205-9590"
+    },
+    {
+      "name": "Ocean Taxi",
+      "operator": "",
+      "description": "",
+      "phone": "207-569-5660"
     }
   ]
 }
