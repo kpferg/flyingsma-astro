@@ -68,7 +68,9 @@ const redirects = {
  * Program pages that are written but deliberately not exposed yet: nothing on
  * the site links to them and they are not uploaded to production. They must
  * stay out of the sitemap too, or we would be handing Google the very pages we
- * are keeping unlisted. Delete entries here when a page goes live.
+ * are keeping unlisted. Each of these pages also passes `noindex` to its layout,
+ * in case it gets uploaded anyway. When a page goes live, delete its entry here
+ * and its `noindex`.
  */
 const unlistedPages = [
   '/flight-training-center/private-pilot',
