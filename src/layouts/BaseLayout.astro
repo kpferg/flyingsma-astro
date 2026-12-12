@@ -18,13 +18,15 @@ interface Props {
 const {
   title = site.title,
   description = site.description,
-  image,
+  image = '/images/sma-hero.jpg',
   noindex = false,
   hideHeader = false
 } = Astro.props;
 
 const fullTitle = title === site.title ? title : `${title} | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.flyingsma.com');
+// Social previews need an absolute URL; pages can pass a site-relative path.
+const imageURL = new URL(image, Astro.site || 'https://www.flyingsma.com');
 ---
 
 <!doctype html>
@@ -57,13 +59,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.flyi
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={site.name} />
-    {image && <meta property="og:image" content={image} />}
+    <meta property="og:image" content={imageURL} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {image && <meta name="twitter:image" content={image} />}
+    <meta name="twitter:image" content={imageURL} />
 
     <!-- Analytics -->
     <Analytics />
@@ -72,12 +74,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.flyi
     <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col bg-white text-gray-900 antialiased">
+    {/* Parked off-screen instead of using sr-only: the Font Awesome kit injects an
+        unlayered .sr-only rule that overrides Tailwind focus:not-sr-only. */}
+    <a
+      href="#main-content"
+      class="fixed left-4 -top-24 z-[100] rounded-md bg-white px-4 py-2 font-medium text-gray-900 shadow-lg ring-2 ring-sky-600 focus:top-4"
+    >Skip to main content</a>
+
     <!-- Google Tag Manager (noscript) -->
     <GTMNoScript />
 
     {!hideHeader && <Header />}
 
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <slot />
     </main>
 
