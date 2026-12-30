@@ -1,0 +1,78 @@
+---
+// Photo collage of the new building, in build order. The tiles fly in and
+// settle into the grid as they are scrolled into view.
+const photos = [
+	{ src: '/images/construction/01.jpg', alt: 'Excavators preparing the ground', place: 'col-start-1 col-span-2 row-start-1' },
+	{ src: '/images/construction/02.jpg', alt: 'Steel framing going up beside the runway', place: 'col-start-1 col-span-2 row-start-2' },
+	{ src: '/images/construction/03.jpg', alt: 'The sheathed building with a lift alongside', place: 'col-start-3 col-span-4 row-start-1 row-span-2' },
+	{ src: '/images/construction/05.jpg', alt: 'Interior wood framing and work benches', place: 'col-start-1 col-span-4 row-start-3 row-span-2' },
+	{ src: '/images/construction/07.jpg', alt: 'Staircase to the upper level', place: 'col-start-5 col-span-2 row-start-3' },
+	{ src: '/images/construction/08.jpg', alt: 'Crossed linear lights on a finished wall', place: 'col-start-5 col-span-2 row-start-4' },
+	{ src: '/images/construction/09.jpg', alt: 'Mountain mural with track lighting', place: 'col-start-1 col-span-2 row-start-5' },
+	{ src: '/images/construction/10.jpg', alt: 'Upper level overlooking the lobby', place: 'col-start-1 col-span-2 row-start-6' },
+	{ src: '/images/construction/12.jpg', alt: 'The finished front entrance', place: 'col-start-3 col-span-4 row-start-5 row-span-2' },
+];
+---
+
+<section class="py-16 bg-white overflow-hidden">
+	<div class="container mx-auto px-4">
+		<h2 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">Building What's Next</h2>
+		<!-- Six columns with rows 2/9 of the width tall, so every tile is about 3:2 -->
+		<div class="@container max-w-6xl mx-auto">
+		<ul id="construction-collage" class="grid grid-cols-6 auto-rows-[22cqw] gap-2 md:gap-3">
+			{photos.map((photo) => (
+				<li class={photo.place}>
+					<img src={photo.src} alt={photo.alt} width="900" height="601" loading="lazy" class="w-full h-full object-cover rounded-lg shadow-lg" />
+				</li>
+			))}
+		</ul>
+		</div>
+	</div>
+</section>
+
+<script>
+	const collage = document.getElementById('construction-collage');
+
+	// Without JavaScript, or with reduced motion, the grid is simply shown assembled.
+	if (collage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		// The cells never move, so they give a stable position to measure; the
+		// photo inside each one is what flies.
+		const tiles = Array.from(collage.children).map((cell, i) => ({
+			cell,
+			img: cell.querySelector('img')!,
+			// Alternate sides, top and bottom, and tilt so the paths differ.
+			x: (i % 2 ? 1 : -1) * (35 + (i % 3) * 10),
+			y: 20 + (i % 3) * 8,
+			rotate: (i % 2 ? 1 : -1) * (8 + (i % 3) * 5),
+			delay: (i % 3) * 0.1,
+			progress: 0,
+		}));
+
+		let queued = false;
+		const update = () => {
+			queued = false;
+			for (const tile of tiles) {
+				const { top } = tile.cell.getBoundingClientRect();
+				const travelled = (window.innerHeight - top) / (window.innerHeight * 0.5);
+				const t = Math.min(1, Math.max(0, (travelled - tile.delay) / (1 - tile.delay)));
+				// Once placed, a photo stays placed when scrolling back up.
+				tile.progress = Math.max(tile.progress, t);
+				const left = Math.pow(1 - tile.progress, 3);
+				tile.img.style.opacity = String(1 - left);
+				tile.img.style.transform = left
+					? `translate(${tile.x * left}vw, ${tile.y * left}vh) rotate(${tile.rotate * left}deg)`
+					: '';
+			}
+		};
+		const queue = () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(update);
+			}
+		};
+
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		update();
+	}
+</script>

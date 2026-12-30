@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import FlightTrainingCenterLayout from "../../layouts/FlightTrainingCenterLayout.astro";
 import InstructorsSection from "../../components/sections/InstructorsSection.astro";
 import FleetSection from "../../components/sections/FleetSection.astro";
+import ConstructionCollage from "../../components/sections/ConstructionCollage.astro";
 import FAQSection from "../../components/sections/FAQSection.astro";
 import NewsSection from "../../components/sections/NewsSection.astro";
 import FAQSchema from "../../components/seo/FAQSchema.astro";
@@ -176,6 +177,8 @@ const breadcrumbs = [
 			</div>
 		</section>
 	)}
+
+	<ConstructionCollage />
 
 	<!-- Training Programs -->
 	<section class="py-16 bg-white" id="programs">
