@@ -159,6 +159,24 @@ const breadcrumbs = [
 		</div>
 	</section>
 
+	<!-- Instagram: the profile embed needs no API key and shows the latest posts -->
+	{site.social.instagram && (
+		<section class="py-12 bg-gray-50 border-b">
+			<div class="container mx-auto px-4">
+				<h2 class="text-3xl font-bold text-gray-900 text-center mb-8">Latest on Instagram</h2>
+				<div class="@container max-w-[540px] mx-auto">
+					<iframe
+						src={new URL('embed', site.social.instagram).href}
+						title="Recent Instagram posts from Southern Maine Aviation"
+						scrolling="no"
+						class="block w-full h-[calc(66.7cqw+10rem)] rounded-xl border border-gray-200 bg-white shadow-xl"
+						loading="lazy"
+					></iframe>
+				</div>
+			</div>
+		</section>
+	)}
+
 	<!-- Training Programs -->
 	<section class="py-16 bg-white" id="programs">
 		<div class="container mx-auto px-4">
