@@ -134,20 +134,24 @@ const breadcrumbs = [
 					<span class="text-sm text-gray-500">Hours:</span>
 					<span class="ml-2 font-medium text-gray-700">{site.hours.fullDisplay}</span>
 				</div>
-				<div class="flex items-center gap-4">
+				<div class="w-full flex flex-wrap justify-center items-center gap-4">
+					<span class="w-full text-center text-sm font-semibold uppercase tracking-widest text-gray-600">Follow Us</span>
 					{site.social.facebook && (
-						<a href={site.social.facebook} target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-sky-600 transition-colors" aria-label="Facebook">
-							<i class="fa-brands fa-facebook text-2xl"></i>
+						<a href={site.social.facebook} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#0866ff] text-white text-lg font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+							<i class="fa-brands fa-facebook text-3xl" aria-hidden="true"></i>
+							Facebook
 						</a>
 					)}
 					{site.social.instagram && (
-						<a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-pink-600 transition-colors" aria-label="Instagram">
-							<i class="fa-brands fa-instagram text-2xl"></i>
+						<a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-purple-700 via-pink-600 to-orange-700 text-white text-lg font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+							<i class="fa-brands fa-instagram text-3xl" aria-hidden="true"></i>
+							Instagram
 						</a>
 					)}
 					{site.social.linkedin && (
-						<a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-sky-700 transition-colors" aria-label="LinkedIn">
-							<i class="fa-brands fa-linkedin text-2xl"></i>
+						<a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-sky-800 text-white text-lg font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+							<i class="fa-brands fa-linkedin text-3xl" aria-hidden="true"></i>
+							LinkedIn
 						</a>
 					)}
 				</div>
