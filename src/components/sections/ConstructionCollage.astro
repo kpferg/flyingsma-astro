@@ -14,9 +14,23 @@ const photos = [
 ];
 ---
 
-<section class="py-16 bg-white overflow-hidden">
+<section class="relative isolate py-16 overflow-hidden bg-linear-to-br from-neutral-400 via-neutral-500 to-neutral-600">
+	<!-- Abstract backdrop: broad sweeps, blurred into each other, under faint arcs like
+	     banking flight paths. The blurred layer is oversized so its edges stay off screen. -->
+	<svg class="absolute inset-0 -z-10 w-full h-full scale-125 blur-3xl" viewBox="0 0 1200 1600" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M0 260C300 80 620 520 1200 140V560C720 860 360 420 0 720Z" fill="white" opacity="0.16" />
+		<path d="M0 900C420 620 700 1220 1200 800V1120C760 1500 380 960 0 1260Z" fill="#171717" opacity="0.22" />
+		<path d="M0 1420C360 1180 800 1600 1200 1260V1600H0Z" fill="white" opacity="0.14" />
+		</svg>
+	<svg class="absolute inset-0 -z-10 w-full h-full" viewBox="0 0 1200 1600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+		<g stroke="white" stroke-width="1.5" opacity="0.14">
+			<path vector-effect="non-scaling-stroke" d="M-20 620C340 300 640 760 1220 260" />
+			<path vector-effect="non-scaling-stroke" d="M-20 660C360 360 660 820 1220 340" />
+			<path vector-effect="non-scaling-stroke" d="M-20 1180C420 900 760 1460 1220 980" />
+		</g>
+	</svg>
 	<div class="container mx-auto px-4">
-		<h2 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">Building What's Next</h2>
+		<h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-10 drop-shadow">Building What's Next</h2>
 		<!-- Six columns with rows 2/9 of the width tall, so every tile is about 3:2 -->
 		<div class="@container max-w-6xl mx-auto">
 		<ul id="construction-collage" class="grid grid-cols-6 auto-rows-[22cqw] gap-2 md:gap-3">
@@ -76,3 +90,4 @@ const photos = [
 		update();
 	}
 </script>
+
