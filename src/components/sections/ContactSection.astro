@@ -15,7 +15,12 @@ const {
   variant = 'default'
 } = Astro.props;
 
-const { contact, address, hours, maps } = site;
+const { contact, hours } = site;
+
+// The Flight Training Center and the FBO are at different addresses.
+const isFlight = Astro.url.pathname.startsWith('/flight-training-center');
+const address = isFlight ? site.flightAddress : site.address;
+const maps = isFlight ? site.flightMaps : site.maps;
 ---
 
 <section class="py-16 bg-gray-50" id="contact">

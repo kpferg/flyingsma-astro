@@ -36,6 +36,18 @@
     "zip": "04073",
     "full": "199 Airport Road, Sanford, Maine 04073"
   },
+  "flightAddress": {
+    "street1": "14 Presidential Lane",
+    "street2": "",
+    "city": "Sanford",
+    "state": "Maine",
+    "zip": "04073",
+    "full": "14 Presidential Lane, Sanford, Maine 04073"
+  },
+  "flightMaps": {
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2899.052345949901!2d-70.71597284665826!3d43.39683530256752!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb2b440a2eb5a67%3A0xfb8dba8dbd6c3de0!2sSouthern%20Maine%20Aviation%20Flight%20Training%20Center!5e0!3m2!1sen!2sus!4v1798675681298!5m2!1sen!2sus",
+    "directionsUrl": "https://maps.app.goo.gl/MymXMFUMPnGYjcwW6"
+  },
   "hours": {
     "regular": "7 AM - 5 PM",
     "display": "Open 7 days a week from 7 AM to 5 PM",
@@ -48,7 +60,8 @@
   },
   "maps": {
     "address": "Southern Maine Aviation, 199 Airport Rd, Sanford, ME 04073, USA",
-    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2898.8488587129677!2d-70.71279048432662!3d43.40108837671419!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb2b440a2eb5a67%3A0xa3a092f530c9d102!2sSouthern+Maine+Aviation!5e0!3m2!1sen!2spe!4v1525538071837"
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2898.8488587129677!2d-70.71279048432662!3d43.40108837671419!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb2b440a2eb5a67%3A0xa3a092f530c9d102!2sSouthern+Maine+Aviation!5e0!3m2!1sen!2spe!4v1525538071837",
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=199%20Airport%20Road%2C%20Sanford%2C%20Maine%2004073"
   },
   "externalLinks": {
     "scheduling": "https://app.flightschedulepro.com/Account/Login/186067"

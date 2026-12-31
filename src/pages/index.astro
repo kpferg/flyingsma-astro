@@ -67,8 +67,11 @@ import site from "../data/site.json";
 
 						<!-- CTA Button -->
 						<div class="mt-8">
-							<span class="inline-flex items-center text-lg md:text-xl font-semibold group-hover:-translate-x-2 transition-transform duration-300">
-								<i class="fa-solid fa-chevron-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+							<p class="pt-4 border-t border-white/30 text-base md:text-lg font-bold">
+								<i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>{site.flightAddress.full}
+							</p>
+							<span class="mt-6 flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 text-xl md:text-2xl font-bold text-sky-800 shadow-lg transition-colors group-hover:bg-sky-100">
+								<i class="fa-solid fa-chevron-left transform group-hover:-translate-x-1 transition-transform" aria-hidden="true"></i>
 								Start Your Journey
 							</span>
 						</div>
@@ -106,10 +109,13 @@ import site from "../data/site.json";
 						</div>
 
 						<!-- CTA Button -->
-						<div class="mt-8 flex justify-end">
-							<span class="inline-flex items-center text-lg md:text-xl font-semibold group-hover:translate-x-2 transition-transform duration-300">
+						<div class="mt-8 text-right">
+							<p class="pt-4 border-t border-white/30 text-base md:text-lg font-bold">
+								<i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>{site.address.full}
+							</p>
+							<span class="mt-6 flex w-full items-center justify-center gap-3 rounded-xl bg-white px-6 py-4 text-xl md:text-2xl font-bold text-slate-800 shadow-lg transition-colors group-hover:bg-slate-200">
 								Explore Services
-								<i class="fa-solid fa-chevron-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+								<i class="fa-solid fa-chevron-right transform group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
 							</span>
 						</div>
 					</div>
@@ -117,6 +123,50 @@ import site from "../data/site.json";
 					<!-- Hover Effect Overlay -->
 					<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 				</a>
+			</div>
+
+			<!-- Locations: one map showing both buildings. Drawn from OpenStreetMap data. -->
+			<div class="max-w-[630px] mx-auto mt-8 bg-white rounded-2xl shadow-2xl overflow-hidden text-gray-900">
+				<div class="relative">
+					<img
+						src="/images/locations-map.svg"
+						width="1200"
+						height="900"
+						loading="lazy"
+						class="block w-full h-auto"
+						alt="Airport map: the Flight Training Center on Presidential Lane is at the southwest, and FBO & Maintenance on Airport Road is to the north, near Main Street."
+					/>
+					<!-- Pins: positions are percentages of the map image -->
+					{[
+						{ name: 'Flight Training Center', note: 'New location', left: '41.5%', top: '78.5%', colour: 'bg-sky-700' },
+						{ name: 'FBO & Maintenance', note: '', left: '59%', top: '21.7%', colour: 'bg-slate-800' },
+					].map((pin) => (
+						<div class="absolute -translate-x-1/2 -translate-y-full flex flex-col items-center" style={`left:${pin.left};top:${pin.top}`}>
+							<div class={`${pin.colour} rounded-lg px-3 py-1.5 text-center text-white text-xs md:text-base font-bold shadow-lg whitespace-nowrap`}>
+								{pin.note && <span class="block text-[10px] md:text-xs uppercase tracking-widest text-amber-300">{pin.note}</span>}
+								{pin.name}
+							</div>
+							<div class={`${pin.colour} h-3 w-3 -mt-1.5 rotate-45`}></div>
+							<div class={`${pin.colour} mt-1 h-3 w-3 -mb-1.5 rounded-full ring-2 ring-white`}></div>
+						</div>
+					))}
+					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="absolute right-1 bottom-1 rounded bg-white/80 px-1.5 text-[10px] text-gray-600">© OpenStreetMap contributors</a>
+				</div>
+				<div class="grid sm:grid-cols-2 gap-4 px-5 py-4">
+					{[
+						{ name: 'Flight Training Center', address: site.flightAddress, maps: site.flightMaps, colour: 'text-sky-700' },
+						{ name: 'FBO & Maintenance', address: site.address, maps: site.maps, colour: 'text-slate-800' },
+					].map((location) => (
+						<div>
+							<h3 class={`font-bold ${location.colour}`}>{location.name}</h3>
+							<p class="text-sm text-gray-600">{location.address.full}</p>
+							<a href={location.maps.directionsUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sky-700 hover:text-sky-900">
+								Get directions
+								<i class="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true"></i>
+							</a>
+						</div>
+					))}
+				</div>
 			</div>
 		</div>
 		</div>
