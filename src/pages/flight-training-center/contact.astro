@@ -56,7 +56,7 @@ const breadcrumbs = [
 								<p class="text-sm text-gray-500">Address</p>
 								<p class="font-semibold">{site.flightAddress.street1}</p>
 								<p>{site.flightAddress.city}, {site.flightAddress.state} {site.flightAddress.zip}</p>
-								<a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.flightAddress.full)}`} target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:text-sky-800 font-medium inline-flex items-center mt-1">Get directions<i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i></a>
+								<a href={site.flightMaps.directionsUrl} target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:text-sky-800 font-medium inline-flex items-center mt-1">Get directions<i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i></a>
 							</div>
 						</div>
 						<div class="flex items-center text-gray-700">

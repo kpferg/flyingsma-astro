@@ -38,7 +38,7 @@ const currentYear = new Date().getFullYear();
             <p>{address.street1}</p>
             <p>{address.city}, {address.state} {address.zip}</p>
             <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.full)}`}
+              href={site.flightMaps.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="text-sky-300 hover:text-white mt-2 inline-flex items-center transition-colors"

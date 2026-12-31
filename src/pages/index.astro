@@ -145,7 +145,7 @@ import site from "../data/site.json";
 								<p class="text-sm text-gray-600">{location.address.full}</p>
 							</div>
 							<a
-								href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.address.full)}`}
+								href={location.maps.directionsUrl}
 								target="_blank"
 								rel="noopener noreferrer"
 								class="text-sky-700 hover:text-sky-900 font-semibold"
