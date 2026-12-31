@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import FBOLayout from "../../layouts/FBOLayout.astro";
 import ServiceCard from "../../components/ui/ServiceCard.astro";
+import NewsSection from "../../components/sections/NewsSection.astro";
 import BreadcrumbSchema from "../../components/seo/BreadcrumbSchema.astro";
 import corporateServices from "../../data/corporate-services.json";
 import site from "../../data/site.json";
@@ -70,6 +71,18 @@ const breadcrumbs = [
 			</div>
 		</div>
 	</section>
+
+	<!-- News Section -->
+	<NewsSection
+		title="FBO News"
+		description="Stay up to date with the latest happenings at our FBO."
+		limit={3}
+		viewAllLink="/fbo-services/news"
+		variant="fbo"
+		contentType="fboNewsEvents"
+		hideWhenEmpty
+		background="dark"
+	/>
 
 	<!-- Corporate Services Grid -->
 	<section class="py-16 bg-gray-50" id="corporate-services">

@@ -7,6 +7,10 @@ interface Props {
   viewAllLink?: string;
   variant?: 'flight-training-center' | 'fbo';
   background?: 'light' | 'gray' | 'dark' | 'darker';
+  // Contentful content type: the FBO keeps its news separately.
+  contentType?: 'news-events' | 'fboNewsEvents';
+  // Keep the whole section out of the page unless there is news to show.
+  hideWhenEmpty?: boolean;
 }
 
 const {
@@ -16,7 +20,9 @@ const {
   showViewAll = true,
   viewAllLink = '/flight-training-center/news',
   variant = 'flight-training-center',
-  background = 'light'
+  background = 'light',
+  contentType = 'news-events',
+  hideWhenEmpty = false
 } = Astro.props;
 
 const linkColor = variant === 'fbo' ? 'text-slate-600 hover:text-slate-800' : 'text-sky-600 hover:text-sky-800';
@@ -39,7 +45,7 @@ const textClasses = {
 const isDark = background === 'dark' || background === 'darker';
 ---
 
-<section class={`py-16 ${bgClasses[background]}`} id="news">
+<section class={`py-16 ${bgClasses[background]}`} id="news" hidden={hideWhenEmpty}>
   <div class="container mx-auto px-4">
     <div class="text-center mb-12">
       <h2 class={`text-3xl md:text-4xl font-bold mb-4 ${textClasses[background].title}`}>{title}</h2>
@@ -59,6 +65,7 @@ const isDark = background === 'dark' || background === 'darker';
       id="news-grid"
       class="hidden grid gap-8 md:grid-cols-2 lg:grid-cols-3"
       data-limit={limit}
+      data-content-type={contentType}
       data-link-color={linkColor}
     >
     </div>
@@ -142,7 +149,7 @@ const isDark = background === 'dark' || background === 'darker';
     const linkColor = gridEl?.dataset.linkColor || 'text-sky-600 hover:text-sky-800';
 
     try {
-      const url = contentfulEntriesUrl({ content_type: 'news-events', order: '-sys.updatedAt' });
+      const url = contentfulEntriesUrl({ content_type: gridEl?.dataset.contentType || 'news-events', order: '-sys.updatedAt' });
       const response = await fetch(url);
       if (!response.ok) throw new Error('Failed to fetch');
 
@@ -174,6 +181,9 @@ const isDark = background === 'dark' || background === 'darker';
         emptyEl?.classList.remove('hidden');
         return;
       }
+
+      // There is something to show, so reveal a section that started hidden
+      gridEl?.closest('section')?.removeAttribute('hidden');
 
       // Render news
       if (gridEl) {
