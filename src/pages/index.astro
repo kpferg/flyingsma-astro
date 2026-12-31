@@ -125,37 +125,49 @@ import site from "../data/site.json";
 				</a>
 			</div>
 
-			<!-- Locations: one map per address, in the same order as the cards above -->
-			<div class="grid md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto mt-8">
-				{[
-					{ name: 'Flight Training Center', address: site.flightAddress, maps: site.flightMaps },
-					{ name: 'FBO & Maintenance', address: site.address, maps: site.maps },
-				].map((location) => (
-					<div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
-						<iframe
-							src={location.maps.embedUrl}
-							title={`Map of the ${location.name}`}
-							class="block w-full h-64 md:h-80 border-0"
-							loading="lazy"
-							referrerpolicy="no-referrer-when-downgrade"
-						></iframe>
-						<div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-gray-900">
-							<div>
-								<h2 class="font-bold">{location.name}</h2>
-								<p class="text-sm text-gray-600">{location.address.full}</p>
+			<!-- Locations: one map showing both buildings. Drawn from OpenStreetMap data. -->
+			<div class="max-w-4xl mx-auto mt-8 bg-white rounded-2xl shadow-2xl overflow-hidden text-gray-900">
+				<h2 class="px-5 py-4 text-center text-xl md:text-2xl font-bold">We have two locations</h2>
+				<div class="relative">
+					<img
+						src="/images/locations-map.svg"
+						width="1200"
+						height="900"
+						loading="lazy"
+						class="block w-full h-auto"
+						alt="Airport map: the Flight Training Center on Presidential Lane is at the southwest, and FBO & Maintenance on Airport Road is to the north, near Main Street."
+					/>
+					<!-- Pins: positions are percentages of the map image -->
+					{[
+						{ name: 'Flight Training Center', note: 'New location', left: '41.5%', top: '78.5%', colour: 'bg-sky-700' },
+						{ name: 'FBO & Maintenance', note: '', left: '59%', top: '21.7%', colour: 'bg-slate-800' },
+					].map((pin) => (
+						<div class="absolute -translate-x-1/2 -translate-y-full flex flex-col items-center" style={`left:${pin.left};top:${pin.top}`}>
+							<div class={`${pin.colour} rounded-lg px-3 py-1.5 text-center text-white text-xs md:text-base font-bold shadow-lg whitespace-nowrap`}>
+								{pin.note && <span class="block text-[10px] md:text-xs uppercase tracking-widest text-amber-300">{pin.note}</span>}
+								{pin.name}
 							</div>
-							<a
-								href={location.maps.directionsUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="text-sky-700 hover:text-sky-900 font-semibold"
-							>
+							<div class={`${pin.colour} h-3 w-3 -mt-1.5 rotate-45`}></div>
+							<div class={`${pin.colour} mt-1 h-3 w-3 -mb-1.5 rounded-full ring-2 ring-white`}></div>
+						</div>
+					))}
+					<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="absolute right-1 bottom-1 rounded bg-white/80 px-1.5 text-[10px] text-gray-600">© OpenStreetMap contributors</a>
+				</div>
+				<div class="grid sm:grid-cols-2 gap-4 px-5 py-4">
+					{[
+						{ name: 'Flight Training Center', address: site.flightAddress, maps: site.flightMaps, colour: 'text-sky-700' },
+						{ name: 'FBO & Maintenance', address: site.address, maps: site.maps, colour: 'text-slate-800' },
+					].map((location) => (
+						<div>
+							<h3 class={`font-bold ${location.colour}`}>{location.name}</h3>
+							<p class="text-sm text-gray-600">{location.address.full}</p>
+							<a href={location.maps.directionsUrl} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sky-700 hover:text-sky-900">
 								Get directions
 								<i class="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true"></i>
 							</a>
 						</div>
-					</div>
-				))}
+					))}
+				</div>
 			</div>
 		</div>
 		</div>
