@@ -71,6 +71,9 @@ import site from "../data/site.json";
 								<i class="fa-solid fa-chevron-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
 								Start Your Journey
 							</span>
+							<p class="mt-6 pt-4 border-t border-white/30 text-base md:text-lg font-bold">
+								<i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>{site.flightAddress.full}
+							</p>
 						</div>
 					</div>
 
@@ -106,17 +109,53 @@ import site from "../data/site.json";
 						</div>
 
 						<!-- CTA Button -->
-						<div class="mt-8 flex justify-end">
+						<div class="mt-8 text-right">
 							<span class="inline-flex items-center text-lg md:text-xl font-semibold group-hover:translate-x-2 transition-transform duration-300">
 								Explore Services
 								<i class="fa-solid fa-chevron-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
 							</span>
+							<p class="mt-6 pt-4 border-t border-white/30 text-base md:text-lg font-bold">
+								<i class="fa-solid fa-location-dot mr-2" aria-hidden="true"></i>{site.address.full}
+							</p>
 						</div>
 					</div>
 
 					<!-- Hover Effect Overlay -->
 					<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 				</a>
+			</div>
+
+			<!-- Locations: one map per address, in the same order as the cards above -->
+			<div class="grid md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto mt-8">
+				{[
+					{ name: 'Flight Training Center', address: site.flightAddress, maps: site.flightMaps },
+					{ name: 'FBO & Maintenance', address: site.address, maps: site.maps },
+				].map((location) => (
+					<div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+						<iframe
+							src={location.maps.embedUrl}
+							title={`Map of the ${location.name}`}
+							class="block w-full h-64 md:h-80 border-0"
+							loading="lazy"
+							referrerpolicy="no-referrer-when-downgrade"
+						></iframe>
+						<div class="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-gray-900">
+							<div>
+								<h2 class="font-bold">{location.name}</h2>
+								<p class="text-sm text-gray-600">{location.address.full}</p>
+							</div>
+							<a
+								href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.address.full)}`}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-sky-700 hover:text-sky-900 font-semibold"
+							>
+								Get directions
+								<i class="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true"></i>
+							</a>
+						</div>
+					</div>
+				))}
 			</div>
 		</div>
 		</div>

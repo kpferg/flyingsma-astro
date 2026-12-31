@@ -36,6 +36,17 @@
     "zip": "04073",
     "full": "199 Airport Road, Sanford, Maine 04073"
   },
+  "flightAddress": {
+    "street1": "14 Presidential Lane",
+    "street2": "",
+    "city": "Sanford",
+    "state": "Maine",
+    "zip": "04073",
+    "full": "14 Presidential Lane, Sanford, Maine 04073"
+  },
+  "flightMaps": {
+    "embedUrl": "https://maps.google.com/maps?q=14+Presidential+Lane,+Sanford,+ME+04073&z=16&output=embed"
+  },
   "hours": {
     "regular": "7 AM - 5 PM",
     "display": "Open 7 days a week from 7 AM to 5 PM",

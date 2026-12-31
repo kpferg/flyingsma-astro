@@ -447,8 +447,9 @@ const breadcrumbs = [
 						<div class="flex items-start text-gray-700">
 							<i class="fa-solid fa-location-dot w-5 mr-3 mt-1 text-sky-600"></i>
 							<div>
-								<p class="font-medium">{site.address.street1}</p>
-								<p>{site.address.city}, {site.address.state} {site.address.zip}</p>
+								<p class="font-medium">{site.flightAddress.street1}</p>
+								<p>{site.flightAddress.city}, {site.flightAddress.state} {site.flightAddress.zip}</p>
+								<a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.flightAddress.full)}`} target="_blank" rel="noopener noreferrer" class="text-sky-600 hover:text-sky-800 font-medium inline-flex items-center mt-1">Get directions<i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i></a>
 							</div>
 						</div>
 						<div class="flex items-center text-gray-700">
@@ -472,14 +473,14 @@ const breadcrumbs = [
 				<!-- Map -->
 				<div class="bg-white rounded-xl shadow-lg overflow-hidden">
 					<iframe
-						src={site.maps.embedUrl}
+						src={site.flightMaps.embedUrl}
 						width="100%"
 						height="100%"
 						style="border:0; min-height: 400px;"
 						allowfullscreen=""
 						loading="lazy"
 						referrerpolicy="no-referrer-when-downgrade"
-						title="Southern Maine Aviation Location"
+						title="Flight Training Center location"
 					></iframe>
 				</div>
 			</div>

@@ -1,7 +1,7 @@
 ---
 import site from '../../data/site.json';
 
-const { contact, address, hours, social, footer } = site;
+const { contact, flightAddress: address, hours, social, footer } = site;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -38,7 +38,7 @@ const currentYear = new Date().getFullYear();
             <p>{address.street1}</p>
             <p>{address.city}, {address.state} {address.zip}</p>
             <a
-              href={`https://maps.google.com/?q=${encodeURIComponent(address.full)}`}
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.full)}`}
               target="_blank"
               rel="noopener noreferrer"
               class="text-sky-300 hover:text-white mt-2 inline-flex items-center transition-colors"
